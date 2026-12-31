@@ -153,6 +153,9 @@ def main(argv=None) -> int:
         if a.command in ("go", "run"):
             return go(a, a.command == "go")
         if a.command == "suggest":
+            if a.max_gb is not None and not a.max_gb > 0:
+                print("ERROR: --max-gb needs a number above 0.", file=sys.stderr)
+                return 2
             models = suggest.suggest()
             if a.max_gb is not None:
                 models = [m for m in models if m["size_gb"] <= a.max_gb]
